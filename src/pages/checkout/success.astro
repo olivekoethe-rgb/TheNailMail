@@ -1,0 +1,25 @@
+---
+import Layout from "../../layouts/Layout.astro";
+---
+
+<Layout title="Order Confirmed">
+  <section class="mx-auto max-w-xl px-5 py-24 text-center">
+    <p class="text-6xl">💌</p>
+    <h1 class="mt-6 font-display text-4xl text-blush-700">Your order is on its way!</h1>
+    <p class="mt-4 text-blush-700/80">
+      Thank you for shopping The Nail Mail — a confirmation email is headed
+      to your inbox with tracking details as soon as your set ships.
+    </p>
+    <a
+      href="/shop"
+      class="mt-8 inline-block rounded-full bg-blush-500 px-7 py-3 text-sm font-bold text-white shadow-md transition hover:bg-blush-600"
+    >
+      Keep Shopping
+    </a>
+  </section>
+</Layout>
+
+<script>
+  import { clearCart } from "../../scripts/cart";
+  clearCart();
+</script>

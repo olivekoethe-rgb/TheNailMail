@@ -1,0 +1,75 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Privacy Policy" description="How The Nail Mail collects, uses, and protects your information.">
+  <section class="mx-auto max-w-3xl px-5 py-16">
+    <h1 class="font-display text-4xl text-blush-700">Privacy Policy</h1>
+    <p class="mt-2 text-sm text-blush-700/60">Last updated: {new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</p>
+
+    <div class="mt-8 space-y-6 text-sm leading-relaxed text-blush-700/80">
+      <p>
+        The Nail Mail ("we," "us") respects your privacy. This page explains
+        what information we collect when you use thenailmail.com and how we
+        use it.
+      </p>
+
+      <div>
+        <h2 class="font-display text-xl text-blush-700">Information we collect</h2>
+        <ul class="mt-2 list-disc space-y-1 pl-5">
+          <li>Contact details you provide, like your name and email, when you reach out or check out.</li>
+          <li>Order details: items purchased, shipping address, and order history.</li>
+          <li>Sizing photos you upload — reference and hand photos you submit for custom fitting.</li>
+          <li>Basic usage data (like pages visited) that any standard web server logs.</li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="font-display text-xl text-blush-700">Payment information</h2>
+        <p class="mt-2">
+          All payments are processed by Stripe. We never see or store your
+          full card number — Stripe handles that securely on our behalf. See
+          <a href="https://stripe.com/privacy" target="_blank" rel="noreferrer" class="underline">Stripe's privacy policy</a>
+          for details on how they handle payment data.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="font-display text-xl text-blush-700">Your cart and photos</h2>
+        <p class="mt-2">
+          Items in your cart, along with any photos you upload before
+          checkout, are stored locally in your browser (not on our servers)
+          until you complete checkout. Once you submit an order, that
+          information is sent to us and to Stripe to process and fulfill it.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="font-display text-xl text-blush-700">How we use your information</h2>
+        <ul class="mt-2 list-disc space-y-1 pl-5">
+          <li>To fulfill and ship your order, including sizing your custom nails correctly.</li>
+          <li>To respond to questions or support requests.</li>
+          <li>To send order confirmations and shipping updates.</li>
+        </ul>
+        <p class="mt-2">We do not sell your personal information to third parties.</p>
+      </div>
+
+      <div>
+        <h2 class="font-display text-xl text-blush-700">Your choices</h2>
+        <p class="mt-2">
+          You can ask us to delete your personal information or any photos
+          you've sent us at any time by emailing
+          <a href="mailto:olivekoethe@icloud.com" class="underline">olivekoethe@icloud.com</a>.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="font-display text-xl text-blush-700">Contact</h2>
+        <p class="mt-2">
+          Questions about this policy? Reach out at
+          <a href="mailto:olivekoethe@icloud.com" class="underline">olivekoethe@icloud.com</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>

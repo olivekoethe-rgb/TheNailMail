@@ -1,0 +1,50 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const faqs = [
+  {
+    q: "How do I find my size?",
+    a: 'Before you order, upload a photo of your fingers next to a quarter, and a separate photo of your thumb next to a quarter. Check <a href="/custom-set/examples?from=faq" class="underline font-semibold">Examples</a> for reference.',
+  },
+  {
+    q: "How long does application take?",
+    a: "About 10 minutes for a full set. Push back cuticles, lightly buff the nail, apply glue, press and hold for 20 seconds per nail. Full instructions are included in every box.",
+  },
+  {
+    q: "How long do they last?",
+    a: "Most customers get 2-3 weeks per application, and each set can be reapplied up to 5 times with proper removal and storage.",
+  },
+  {
+    q: "How do I remove them safely?",
+    a: "Soak in warm water for 10-15 minutes to loosen the adhesive, then gently lift from the sides. Never force or peel a set that isn't ready to release.",
+  },
+  {
+    q: "What's your shipping timeline?",
+    a: "Orders ship within 2 business days via USPS. Domestic delivery typically takes 3-5 business days after that.",
+  },
+  {
+    q: "Do you accept returns?",
+    a: 'Because these are a cosmetic, single-use-adjacent product, we don\'t accept returns on opened sets, but reach out if something arrived damaged or wrong — we\'ll make it right. Full details on our <a href="/returns" class="underline font-semibold">Returns &amp; Refunds</a> page.',
+  },
+];
+---
+
+<Layout title="FAQ">
+  <section class="mx-auto max-w-3xl px-5 py-16">
+    <h1 class="font-display text-4xl text-blush-700">Frequently Asked Questions</h1>
+
+    <div class="mt-8 space-y-4">
+      {
+        faqs.map((item) => (
+          <details class="group rounded-2xl border border-blush-100 bg-white p-5 open:shadow-sm">
+            <summary class="flex cursor-pointer list-none items-center justify-between font-semibold text-blush-700">
+              {item.q}
+              <span class="ml-4 text-blush-400 transition group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-3 text-sm text-blush-700/80" set:html={item.a} />
+          </details>
+        ))
+      }
+    </div>
+  </section>
+</Layout>

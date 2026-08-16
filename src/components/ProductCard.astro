@@ -1,0 +1,36 @@
+---
+import { formatPrice, type Product } from "../data/products";
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+---
+
+<a
+  href={`/shop/${product.slug}`}
+  class="group block overflow-hidden rounded-3xl border border-blush-100 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+>
+  <div class="relative h-56 overflow-hidden bg-blush-50">
+    {
+      product.badge && (
+        <span class="absolute left-3 top-3 z-10 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-blush-600 shadow-sm">
+          {product.badge}
+        </span>
+      )
+    }
+    <img
+      src={product.image}
+      alt={product.name}
+      class="h-full w-full object-cover transition group-hover:scale-105"
+    />
+  </div>
+  <div class="p-4">
+    <p class="font-display text-lg text-blush-700">{product.name}</p>
+    <p class="mt-1 text-xs font-semibold uppercase tracking-wide text-blush-500/70">
+      {product.shape} &middot; {product.length}
+    </p>
+    <p class="mt-2 text-sm font-bold text-blush-600">{formatPrice(product.priceCents)}</p>
+  </div>
+</a>

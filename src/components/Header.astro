@@ -1,0 +1,72 @@
+---
+const nav = [
+  { href: "/", label: "Home" },
+  { href: "/shop", label: "Shop" },
+  { href: "/custom-set", label: "Custom Set" },
+  { href: "/about", label: "About" },
+  { href: "/faq", label: "FAQ" },
+  { href: "/contact", label: "Contact" },
+];
+---
+
+<header class="sticky top-0 z-50 border-b border-blush-100 bg-cream-50/90 backdrop-blur">
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
+    <span class="font-display text-2xl text-blush-600">
+      The Nail Mail 💌
+    </span>
+
+    <nav class="hidden items-center gap-5 lg:gap-7 md:flex">
+      {
+        nav.map((item) => (
+          <a
+            href={item.href}
+            class="text-sm font-semibold tracking-wide text-blush-700/80 transition hover:text-blush-600"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-4">
+      <a
+        href="/cart"
+        id="cart-link"
+        class="relative flex items-center gap-1 rounded-full border-2 border-blush-200 bg-white px-4 py-2 text-sm font-semibold text-blush-600 shadow-sm transition hover:border-blush-300 hover:bg-blush-50"
+      >
+        <span aria-hidden="true">🛍️</span>
+        <span>Cart</span>
+        <span
+          id="cart-count"
+          class="ml-1 hidden min-w-[1.4rem] rounded-full bg-blush-500 px-1.5 py-0.5 text-center text-xs font-bold text-white"
+        >0</span>
+      </a>
+    </div>
+  </div>
+
+  <nav class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 border-t border-blush-100 px-4 py-2 md:hidden">
+    {
+      nav.map((item) => (
+        <a href={item.href} class="text-sm font-semibold text-blush-700/80">
+          {item.label}
+        </a>
+      ))
+    }
+  </nav>
+</header>
+
+<script>
+  import { cartCount } from "../scripts/cart";
+
+  function renderCount() {
+    const el = document.getElementById("cart-count");
+    if (!el) return;
+    const count = cartCount();
+    el.textContent = String(count);
+    el.classList.toggle("hidden", count === 0);
+  }
+
+  renderCount();
+  window.addEventListener("cart:updated", renderCount);
+  window.addEventListener("pageshow", renderCount);
+</script>

@@ -1,0 +1,65 @@
+---
+import Layout from "../../layouts/Layout.astro";
+---
+
+<Layout
+  title="Hand Photo Examples"
+  description="See an example of a properly sized hand photo for your custom press-on nail order."
+>
+  <section class="mx-auto max-w-3xl px-5 py-14">
+    <div class="text-center">
+      <h1 class="font-display text-4xl text-blush-700">Hand Photo Examples</h1>
+      <p class="mx-auto mt-3 max-w-xl text-blush-700/70">
+        Place a quarter next to your nail bed in the photo — it gives us an
+        exact size reference so your custom set fits perfectly.
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-6 sm:grid-cols-2">
+      <div class="overflow-hidden rounded-3xl border border-blush-100 bg-white shadow-sm">
+        <img
+          src="/images/hand-photo-examples/quarter-reference.jpg"
+          alt="Example hand photo showing a fingernail placed next to a quarter for size reference"
+          class="w-full object-cover"
+        />
+        <p class="p-4 text-center text-sm font-semibold text-blush-600">
+          Nail and quarter both clearly in frame, in focus, and side by side.
+        </p>
+      </div>
+
+      <div class="overflow-hidden rounded-3xl border border-blush-100 bg-white shadow-sm">
+        <img
+          src="/images/hand-photo-examples/full-hand-reference.jpg"
+          alt="Example full hand photo placed next to a quarter for size reference"
+          class="w-full object-cover"
+        />
+        <p class="p-4 text-center text-sm font-semibold text-blush-600">
+          Whole hand flat, fingers relaxed, quarter placed beside it.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-8 text-center">
+      <a
+        id="back-link"
+        href="/custom-set"
+        class="inline-block rounded-full bg-blush-500 px-7 py-3 text-sm font-bold text-white shadow-md transition hover:bg-blush-600"
+      >
+        Back to Custom Set
+      </a>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const backLink = document.getElementById("back-link") as HTMLAnchorElement;
+  const from = new URLSearchParams(window.location.search).get("from");
+
+  if (from === "shop") {
+    backLink.href = "/shop";
+    backLink.textContent = "Back to Shop";
+  } else if (from === "faq") {
+    backLink.href = "/faq";
+    backLink.textContent = "Back to FAQ";
+  }
+</script>

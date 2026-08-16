@@ -1,0 +1,74 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ProductCard from "../components/ProductCard.astro";
+import { products } from "../data/products";
+
+const featured = products.slice(0, 4);
+---
+
+<Layout title="Cute Press-On Nails, Mailed to You">
+  <section class="relative overflow-hidden bg-gradient-to-b from-blush-100 via-blush-50 to-cream-50">
+    <div class="mx-auto grid max-w-6xl gap-10 px-5 py-20 md:grid-cols-2 md:items-center md:py-28">
+      <div>
+        <p class="inline-block rounded-full bg-white px-4 py-1 text-xs font-bold uppercase tracking-widest text-blush-600 shadow-sm">
+          Salon nails, mailbox easy
+        </p>
+        <h1 class="mt-5 font-display text-5xl leading-tight text-blush-700 md:text-6xl">
+          Press-on perfection,
+          <br />delivered with love.
+        </h1>
+        <p class="mt-5 max-w-md text-base text-blush-700/80">
+          Hand-designed, salon-quality press-on nails that fit right out of
+          the mailer. No salon, no wait, no chip by Tuesday.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-4">
+          <a
+            href="/shop"
+            class="rounded-full bg-blush-500 px-7 py-3 text-sm font-bold text-white shadow-md transition hover:bg-blush-600"
+          >
+            Shop All Designs
+          </a>
+          <a
+            href="/faq"
+            class="rounded-full border-2 border-blush-300 px-7 py-3 text-sm font-bold text-blush-600 transition hover:bg-white"
+          >
+            How It Works
+          </a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4">
+        {
+          products.slice(0, 4).map((p) => (
+            <div class="aspect-square overflow-hidden rounded-3xl bg-blush-50 shadow-md">
+              <img src={p.image} alt={p.name} class="h-full w-full object-cover" />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-5 py-20">
+    <div class="flex items-end justify-between">
+      <h2 class="font-display text-3xl text-blush-700">Fan Favorites</h2>
+      <a href="/shop" class="text-sm font-bold text-blush-600 hover:underline">Shop all &rarr;</a>
+    </div>
+    <div class="mt-8 grid grid-cols-2 gap-5 md:grid-cols-4">
+      {featured.map((product) => <ProductCard product={product} />)}
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-4xl px-5 py-20 text-center">
+    <h2 class="font-display text-3xl text-blush-700">Ready for your next set?</h2>
+    <p class="mt-3 text-blush-700/70">
+      New drops every month. Your nails deserve mail.
+    </p>
+    <a
+      href="/shop"
+      class="mt-6 inline-block rounded-full bg-blush-500 px-8 py-3 text-sm font-bold text-white shadow-md transition hover:bg-blush-600"
+    >
+      Shop All Designs
+    </a>
+  </section>
+</Layout>

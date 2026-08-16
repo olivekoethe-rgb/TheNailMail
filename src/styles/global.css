@@ -1,0 +1,43 @@
+@import url("https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap");
+
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Pacifico", cursive;
+  --font-body: "Quicksand", sans-serif;
+
+  --color-blush-50: #fff6f8;
+  --color-blush-100: #ffe9ef;
+  --color-blush-200: #ffd2df;
+  --color-blush-300: #ffb0c6;
+  --color-blush-400: #ff85a8;
+  --color-blush-500: #fb5f8b;
+  --color-blush-600: #e8436e;
+  --color-blush-700: #c22e57;
+
+  --color-lavender-50: #f8f6ff;
+  --color-lavender-100: #efe9ff;
+  --color-lavender-200: #ded1ff;
+  --color-lavender-300: #c6b0ff;
+  --color-lavender-400: #a884ff;
+
+  --color-cream-50: #fffdf8;
+  --color-cream-100: #fff8ec;
+
+  --color-gold-400: #e8b84b;
+  --color-gold-500: #d4a12f;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-cream-50);
+  color: #4a2338;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
