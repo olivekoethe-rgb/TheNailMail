@@ -102,6 +102,7 @@ export const POST: APIRoute = async ({ request, url }) => {
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
       line_items,
+      allow_promotion_codes: true,
       shipping_address_collection: { allowed_countries: ["US", "CA"] },
       shipping_options: [
         {
